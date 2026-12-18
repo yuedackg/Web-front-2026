@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        div {
+            border: solid 1px gray;
+        }
+    </style>
+    <script>
+        function check(){
+            alert("バリエーション（入力の確認）を行います");
+        }
+    </script>
+</head>
+
+<body>
+    <form action="" method="get">
+        <div>
+            <!-- ラジオボタン 複数の中から1つ選択する -->
+            <input type="radio" name="seibetu" id="" value="otoko">
+            男性
+            <br><!-- 改行 -->
+
+            <input type="radio" name="seibetu" id="" value="onna">
+            女性
+            <br>
+            <input type="radio" name="seibetu" id="" value="wakaranai">
+            答えたくない
+
+
+        </div>
+        <div>
+            <!-- チェックボックスの作り方 -->
+            <!-- 葉複数の項目の中から複数の項目を選べる　お互いは関係ない -->
+            <input type="checkbox" name="checkbox_aisu" id="">
+            あいす
+            <br>
+            <input type="checkbox" name="checkbox_okasi" id="">
+            お菓子
+            <br>
+
+        </div>
+
+        <div>
+            <select name="selectGakkou" id="">
+                <option value="noSelect">選択してください</option>
+                <option value="tenjin">天神校</option>
+                <option value="ohashi">大橋校</option>
+            </select>
+        </div>
+        <input type="submit" value="送信" onclick="return chech()">
+    </form>
+</body>
+
+</html>
