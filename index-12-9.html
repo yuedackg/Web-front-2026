@@ -1,0 +1,71 @@
+<!-- filename: index-2026-12-09-0.html -->
+<!-- フォームの入力値のチェック -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        function validation(){
+            var inputText = document.forms[0].elements["textName"].value;
+            if ( inputText == ""){
+                // 表示したい要素を指定・取り出す
+                var item = document.getElementById( "msgNameText");
+                // スタイルを１（不透明）に設定する
+                item.style.opacity="1";
+                // 画面遷移をさせないときにはfalse/画面遷移をさせるときはtrue
+                return false;
+            }
+
+            return true;
+        }
+    </script>
+    <style>
+        /* エラー文字は表示させない */
+        #msgNameText{
+            opacity: 0;
+        }
+    </style>
+</head>
+<body>
+    <form action="#" method="post">
+        <!-- 
+            action は　サーバで動かすプログラムの名前を指定する
+            method は　サーバでデータをどのように送るかの指定。
+                        getで送ると、URLに入力文字列が出るため使われない
+                        postで送ると、送信情報がURLに出ない
+        -->
+        <!--
+             ここから下に、入力画面を構成する
+         　　デザインについては、HTML/CSSのFlexBoxを使ってレイアウトする
+          -->
+         <style>
+            div{
+                border: 1px lightgray solid;
+                padding: 5px;
+                margin: 5px;
+            }
+            .reiautowaku{
+                display: flex;
+                flex-wrap: wrap;                /* 折り返しの設定 */
+            }
+         </style>
+         <div>
+            <h1>名前と年齢を入れてください。成人したか判断します。</h1>
+         </div>
+        <div class="reiautowaku">
+            <div>name </div>
+            <div><input type="text" name="textName" id=""></div>
+            <div id="msgNameText">※入力文字が設定されていません。</div>
+        </div>
+        <div class="reiautowaku">
+            <div>age </div>
+            <div><input type="text" name="textAge" id=""></div>
+        </div>
+        <!-- ボタンのどうさで、onclickの指定の中で、return文を書くと、値の有無でジャンプしない -->
+        <input type="submit" value="送信ボタン" onclick="return validation()">
+        <input type="reset" value="リセット">
+    </form>
+</body>
+</html>
