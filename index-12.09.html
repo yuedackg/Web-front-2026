@@ -1,0 +1,89 @@
+<!-- filename: index-2026-12-09.html -->
+<!-- フォームの入力値のチェック -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        div {
+            border: 1px lightgray solid;
+            padding: 5px;
+            margin: 5px;
+        }
+
+        .reiautowaku {
+            display: flex;
+            flex-wrap: wrap;
+            /* 折り返しの設定 */
+        }
+
+        #msgNameError {
+            opacity: 0;
+            /* 透明度　０：透明　1：不透明*/
+            color: red;
+        }
+        .OpacityOff{
+            opacity: 1;
+        }
+        #msgAgeError {
+            color: red;
+            opacity: 0;
+        }
+    </style>
+    <script>
+        function validation() {
+            // 名前が入力されていること
+            var item = document.forms[0].elements['textName'].value;
+            alert( item);               // 入力されたものの確認
+            if ( item == "") {          // 入力されたものがなければ
+                var item2 = document.getElementById( "msgNameError");
+                                        // msgNameErrorを取り出して
+                item2.style.opacity = 1 ; //※
+                                        // 属性のopacityを1にする
+                return false;
+                                        // false（ページ移動なし）を戻り値にする
+            }
+
+            // 年齢が20歳以上のチェック
+
+        }
+    </script>
+</head>
+
+<body>
+    <form action="#" method="post">
+        <!-- 
+            action は　サーバで動かすプログラムの名前を指定する
+            method は　サーバでデータをどのように送るかの指定。
+                        getで送ると、URLに入力文字列が出るため使われない
+                        postで送ると、送信情報がURLに出ない
+        -->
+        <!--
+             ここから下に、入力画面を構成する
+         　　デザインについては、HTML/CSSのFlexBoxを使ってレイアウトする
+          -->
+
+        <div>
+            <h1>名前と年齢を入れてください。成人したか判断します。</h1>
+        </div>
+        <div class="reiautowaku">
+            <div>name </div>
+            <div><input type="text" name="textName" id=""></div>
+            <div id="msgNameError">年齢を入力してください</div>
+        </div>
+
+        <div class="reiautowaku">
+            <div>age </div>
+            <div><input type="text" name="textAge" id=""></div>
+            <div id="msgAgeError">年齢が20歳未満です</div>
+
+        </div>
+        <input type="submit" value="送信ボタン" onclick="return validation()">
+        <input type="reset" value="リセット">
+    </form>
+</body>
+
+</html>

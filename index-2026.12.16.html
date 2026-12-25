@@ -1,0 +1,84 @@
+<!-- filename：　index-2026.12.16.html -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        div {
+            border: solid 1px gray;
+        }
+    </style>
+    <script>
+        // 送信ボタンをクリックしたら、check()関数が実行される
+        // このため、check()関数をここで用意する
+        // 内容の確認は時間がないため、省略しているが、
+        // 動作確認のために、文字列を表示する
+        function check(){
+            alert( "バリデーション(入力の確認)を行います");
+        }
+    </script>
+</head>
+
+<body>
+
+    <form action="#" method="get">
+        <div>
+            <!-- ラジオボタン 複数の名から1つを選択する -->
+            <!-- name をそろえると同じグループになる。 -->
+            <input type="radio" name="seibetu" id="" value="otoko">
+            男性
+            <br> <!-- 改行 -->
+
+            <input type="radio" name="seibetu" id="" value="onna">
+            女性
+            <br>
+
+            <input type="radio" name="seibetu" id="" value="wakaranai">
+            答えたくない
+        </div>
+
+        <div>
+
+            <!-- チェックボックスの作り方 -->
+            <!-- 
+                checkbox は複数の項目の中から複数の項目を選ぶ
+                お互いは関係ない -> name　は別々にする
+                nameの文字を決めるのは、サーバ側でプログラムを
+                作る人が指定する場合が多い。
+            -->
+            <input type="checkbox" name="checkboxRamen" id="">
+            ラーメン
+            <br>
+
+            <input type="checkbox" name="checkboxUdon" id="">
+            うどん
+            <br>
+
+        </div>
+
+        <div>
+            <!-- プルダウンメニューの作り方 -->
+             <!-- 
+                プルダウンの名前はselectタグで指定する
+                選択されたものは、valueに指定されたものが入る。
+             -->
+            <select name="selectGakkou" id="">
+                <option value="noSelect">選択してください</option>
+                <option value="Tenjin">天神校</option>
+                <option value="Ohashi">大橋校</option>
+            </select>
+
+        </div>
+        <!-- ボタンが押されたときには、check()関数を使って検証する -->
+        <input type="submit" value="送信" onclick="return check()">
+    </form>
+</body>
+
+</html>

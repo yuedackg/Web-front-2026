@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .active{
+            color: red;
+            opacity: 1;
+        }
+        form span {
+            /* color: white; */
+            opacity: 0;
+        }
+        form div{
+            opacity: 0;
+        }
+    </style>
+    <script>
+        function chck(){
+            var item = document.querySelector( "#change");
+            item.classList.add( 'active')
+            return false;
+        } 
+    </script>
+</head>
+<body>
+    <h1>form sample </h1>
+    <form action="#" method="post">
+        name:
+        <input type="text" name="txtName" id="">
+        <span>* text is null, enter your name.</span>
+         
+        <br>
+        <br>
+        age:
+        <input type="text" name="txtAge" id="" onblur="">
+        <!-- 下の文字ををdiv要素で書くと、レイアウト要素となり、改行される -->
+        <div id="change">* text is null, enter your name.</div>
+        
+        <br>
+        <br>
+        <input type="submit" value="送信" onclick="return chck();">
+    </form>
+</body>
+</html>

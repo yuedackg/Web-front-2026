@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            padding: 0;
+        }
+
+        .group {
+            border: solid 1px gray;
+        }
+    </style>
+</head>
+
+<body>
+    <form action="#" method="get">
+        <div class="checkBoxSex group">
+            好きな食べ物
+            <br>
+
+            <input type="checkbox" name="checkBoxSexUdon" id="">
+            うどん
+            <br>
+
+            <input type="checkbox" name="checkBoxSexRamen" id="">
+            ラーメン
+            <br>
+
+            <input type="checkbox" name="checkBoxSexSeven" id="">
+            セブンイレブン
+            <br>
+
+        </div>
+        <div class="radioButton group">
+
+            <input type="radio" name="radioButtonSexType" value="male" id="">
+            男性
+            <br>
+
+            <input type="radio" name="radioButtonSexType" value="female"  id="">
+            女性
+            <br>
+
+            <input type="radio" name="radioButtonSexType" value="unknown"  id="">
+            不明
+            <br>
+        </div>
+
+        <div>
+            校舎
+            <select name="selectSchool" id="">
+                <option value="NoSelect">選択してください。</option>
+                <option value="ohashi">大橋校</option>
+                <option value="Tenjin">天神校</option>
+            </select>
+        </div>
+        <input type="submit" value="送信">
+    </form>
+</body>
+
+</html>
